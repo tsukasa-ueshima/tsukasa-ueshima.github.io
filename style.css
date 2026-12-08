@@ -1,0 +1,502 @@
+/* 上島 司 個人ページ 共通スタイル — 設計は DESIGN.md を参照 */
+
+:root {
+  /* Color */
+  --gofun: #FDFDFB;   /* 地色 */
+  --aizumi: #232A33;  /* 本文・見出し */
+  --nibi: #646C77;    /* 補足情報 */
+  --ai: #1F4E8C;      /* リンク専用 */
+  --asagi: #BFE5E1;   /* Signature 専用 */
+  --hair: #DDE1E6;    /* 区切りの細線 */
+  --band: #EEF3F7;    /* 冒頭の帯・小見出しの下地 */
+
+  /* Type */
+  --mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho,
+    "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --gothic: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Noto Sans CJK JP", "Yu Gothic", YuGothic, sans-serif;
+
+  /* Layout：左列の幅と、本文の左端（縦線）までの間隔 */
+  --side: 12rem;
+  --gap: 3.5rem;
+  --measure: 60rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--gofun);
+  color: var(--aizumi);
+  font-family: var(--gothic);
+  font-size: 16px;
+  line-height: 1.9;
+  font-kerning: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- ページ枠 ---------- */
+
+.page {
+  max-width: calc(var(--side) + var(--gap) + var(--measure) + 4rem);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* 左列＝見出しと日付、右列＝本文。全セクションで同じ列幅を使い、本文の左端をそろえる */
+.row {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, var(--measure));
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+
+.side {
+  grid-column: 1;
+}
+
+.main {
+  grid-column: 2;
+}
+
+.span {
+  grid-column: 1 / -1;
+}
+
+/* セクションの区切り：見出しの上に引く藍の短い線（h2 を参照）と余白 */
+section {
+  margin-top: 4.5rem;
+}
+
+/* ---------- 見出し ---------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--mincho);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.125rem;
+  letter-spacing: 0.12em;
+}
+
+/* セクション見出し：藍の文字＋上に藍の線 */
+h2 {
+  color: var(--ai);
+  font-size: 1.125rem;
+  overflow-wrap: normal;
+}
+
+h2::before {
+  content: "";
+  display: block;
+  width: 6.5rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--ai);
+}
+
+/* 日付リストを伴う見出しは独立した行に置く */
+h2.head {
+  margin-bottom: 0.75rem;
+}
+
+/* 小見出し：淡い下地のラベル */
+h3 {
+  display: inline-block;
+  padding: 0 0.6rem;
+  border-radius: 3px;
+  background: var(--band);
+  font-size: 0.9375rem;
+  margin: 2rem 0 0.5rem;
+}
+
+h3:first-child {
+  margin-top: 0;
+}
+
+p {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 0.9em;
+}
+
+/* ---------- 言語切替：ページ右上 ---------- */
+
+.lang {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.lang > * + *::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.8em;
+  margin-right: 0.9rem;
+  background: var(--hair);
+  vertical-align: -0.05em;
+}
+
+.lang a {
+  color: var(--nibi);
+  text-decoration: none;
+}
+
+.lang a:hover {
+  color: var(--ai);
+  text-decoration: underline;
+}
+
+.lang [aria-current] {
+  color: var(--aizumi);
+}
+
+/* ---------- 冒頭 ---------- */
+
+/* 冒頭：画面の端から端まで淡い色帯を敷く */
+.masthead {
+  align-items: center;
+  padding: 3.5rem 0;
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+/* プロフィール画像：左列いっぱいの正方形。画像がない間は淡い枠だけを表示 */
+.photo {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #DCE4EC;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px -12px rgba(31, 78, 140, 0.35);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.romaji {
+  margin-top: 0.25rem;
+  color: var(--nibi);
+  letter-spacing: 0.04em;
+}
+
+.affil {
+  margin-top: 1rem;
+}
+
+.affil .sub {
+  display: block;
+  color: var(--nibi);
+  font-size: 0.875rem;
+}
+
+/* ---------- Signature：本人名の下半分に浅葱の帯 ---------- */
+
+.me {
+  background-image: linear-gradient(transparent 60%, var(--asagi) 60%);
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+h1 .me {
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+}
+
+/* ---------- リンク ---------- */
+
+a {
+  color: var(--ai);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* ---------- 日付つきリスト（受賞） ---------- */
+
+.dated {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dated > li {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, var(--measure));
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+
+.dated > li + li {
+  margin-top: 0.4rem;
+}
+
+.date,
+time {
+  color: var(--nibi);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dated .date,
+.dated time {
+  color: var(--ai);
+  font-weight: 500;
+}
+
+/* ---------- 補足 ---------- */
+
+.note,
+.keywords {
+  color: var(--nibi);
+}
+
+.keywords {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- 経歴（所属など） ---------- */
+
+.facts {
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, var(--measure));
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+
+.facts dt {
+  color: var(--nibi);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* ---------- 業績 ---------- */
+
+/* 論文リスト：左に細い縦線 */
+.pubs {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--hair);
+}
+
+.pubs > li + li {
+  margin-top: 1.25rem;
+}
+
+.pubs .title {
+  font-weight: 600;
+}
+
+.pubs .authors,
+.pubs .title,
+.pubs .venue {
+  display: block;
+}
+
+.pubs .venue {
+  color: var(--nibi);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- フッター ---------- */
+
+/* 画面幅いっぱいの深い藍の帯に、著作権表記だけを置く */
+.site-footer {
+  --footer-bg: #1B2A3E;
+  margin-top: 6rem;
+  padding: 1.75rem 0;
+  background: var(--footer-bg);
+  box-shadow: 0 0 0 100vmax var(--footer-bg);
+  clip-path: inset(0 -100vmax -100vmax);
+  color: #9AAABD;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- スマホ：1列 ---------- */
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 0 1.25rem;
+  }
+
+  .site-footer {
+    margin-top: 4rem;
+  }
+
+  .row,
+  .dated > li,
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side,
+  .main {
+    grid-column: 1;
+  }
+
+  section {
+    margin-top: 3rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2,
+  h2.head {
+    margin-bottom: 0.75rem;
+  }
+
+  .lang {
+    padding: 0.875rem 0;
+  }
+
+  .photo {
+    width: 7.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .masthead {
+    padding: 2.25rem 0;
+  }
+
+  .affil {
+    font-size: 0.9375rem;
+  }
+
+  .pubs {
+    padding-left: 0.9rem;
+  }
+
+  .dated > li + li {
+    margin-top: 0.9rem;
+  }
+
+  .dated .date,
+  .dated time {
+    line-height: 1.6;
+  }
+
+  .facts > div + div {
+    margin-top: 0.75rem;
+  }
+}
+
+/* ---------- 印刷 ---------- */
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.7;
+    background: #fff;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .lang {
+    display: none;
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    color: var(--nibi);
+  }
+
+  .masthead {
+    margin-top: 0;
+    padding: 0 0 1rem;
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .me {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    margin-top: 1.75rem;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .dated > li,
+  .pubs > li {
+    break-inside: avoid;
+  }
+}
